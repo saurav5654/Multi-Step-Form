@@ -1,0 +1,678 @@
+/* General Styles */
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+
+:root {
+    /* Primary */
+    --marine-blue: hsl(213, 96%, 18%);
+    --purplish-blue: hsl(243, 100%, 62%);
+    --pastel-blue: hsl(228, 100%, 84%);
+    --light-blue: hsl(206, 94%, 87%);
+    --strawberry-red: hsl(354, 84%, 57%);
+
+    /* Neutral */
+    --cool-gray: hsl(229, 24%, 87%);
+    --light-gray: hsl(217, 100%, 97%);
+    --magnolia: hsl(217, 100%, 97%);
+    --alabaster: hsl(231, 100%, 99%);
+    --white: hsl(0, 0%, 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    background-color: var(--magnolia);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+/* Main Container */
+.multi-step-form-container {
+    display: flex;
+    background-color: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    max-width: 940px;
+    width: 100%;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 274px;
+    flex-shrink: 0;
+    background-image: url('./assets/images/bg-sidebar-desktop.svg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.steps-navigation {
+    list-style: none;
+}
+
+.steps-navigation .step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.steps-navigation .step:last-child {
+    margin-bottom: 0;
+}
+
+.step-number {
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    border: 1px solid var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    font-weight: 700;
+    margin-right: 15px;
+}
+
+.step.active .step-number {
+    background-color: var(--light-blue);
+    border-color: var(--light-blue);
+    color: var(--marine-blue);
+}
+
+.step-info {
+    display: flex;
+    flex-direction: column;
+    color: var(--white);
+}
+
+.step-label {
+    font-size: 0.8rem;
+    color: var(--cool-gray);
+    text-transform: uppercase;
+}
+
+.step-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* Form Content */
+.form-content {
+    flex-grow: 1;
+    padding: 40px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative; /* For positioning form-actions */
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    flex-direction: column;
+    height: 100%; /* Ensure steps take full height for content and actions */
+}
+
+.form-step.active {
+    display: flex;
+}
+
+.form-step h1.step-title {
+    color: var(--marine-blue);
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.form-step p.step-description {
+    color: var(--cool-gray);
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Form Groups (Step 1) */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--marine-blue);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--marine-blue);
+    font-weight: 500;
+}
+
+.form-group input::placeholder {
+    color: var(--cool-gray);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--purplish-blue);
+}
+
+.form-group .error-message {
+    color: var(--strawberry-red);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none; /* Hidden by default, shown with JS */
+}
+
+.form-group input.error {
+    border-color: var(--strawberry-red);
+}
+
+/* Plan Options (Step 2) */
+.plan-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.plan-card {
+    flex: 1;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.plan-card img {
+    width: 40px; /* Set a fixed width for the icons */
+    height: 40px; /* Maintain aspect ratio */
+    margin-bottom: 40px; /* Space between icon and text */
+}
+
+.plan-card:hover {
+    border-color: var(--purplish-blue);
+}
+
+.plan-card input[type="radio"] {
+    /* Hide default radio button */
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.plan-card input[type="radio"]:checked + .plan-details {
+    background-color: var(--alabaster);
+    border-color: var(--purplish-blue);
+}
+
+.plan-card input[type="radio"]:checked {
+    border-color: var(--purplish-blue);
+    background-color: var(--alabaster);
+}
+
+.plan-card .plan-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--marine-blue);
+    font-weight: 500;
+}
+
+.plan-card .plan-details h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.plan-card .plan-details p {
+    color: var(--cool-gray);
+    font-size: 0.9rem;
+}
+
+/* Billing Toggle */
+.billing-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--alabaster);
+    padding: 15px;
+    border-radius: 10px;
+    gap: 20px;
+}
+
+.billing-toggle .billing-option {
+    color: var(--cool-gray);
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.billing-toggle .billing-option.active {
+    color: var(--marine-blue);
+}
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 38px;
+    height: 20px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--marine-blue);
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--marine-blue);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--marine-blue);
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(18px);
+    -ms-transform: translateX(18px);
+    transform: translateX(18px);
+}
+
+/* Add-on Options (Step 3) */
+.add-on-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.add-on-card {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.add-on-card:hover {
+    border-color: var(--purplish-blue);
+}
+
+.add-on-card input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 20px;
+    accent-color: var(--purplish-blue); /* Styles the checkbox itself */
+}
+
+.add-on-card.active { /* Apply active styles to the entire card */
+    border-color: var(--purplish-blue);
+    background-color: var(--alabaster); /* Light background for active state */
+}
+
+.add-on-card .add-on-details {
+    flex-grow: 1;
+}
+
+.add-on-card .add-on-details h3 {
+    color: var(--marine-blue);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.add-on-card .add-on-details p {
+    color: var(--cool-gray);
+    font-size: 0.85rem;
+}
+
+.add-on-card .add-on-price {
+    color: var(--purplish-blue);
+    font-size: 0.9rem;
+}
+
+/* Summary (Step 4) */
+.summary-details {
+    background-color: var(--alabaster);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--cool-gray);
+    margin-bottom: 20px;
+}
+
+.summary-item .item-description {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-item .plan-name {
+    color: var(--marine-blue);
+    font-weight: 700;
+}
+
+.summary-item .change-plan-link {
+    color: var(--cool-gray);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    transition: color 0.2s ease-in-out;
+}
+
+.summary-item .change-plan-link:hover {
+    color: var(--purplish-blue);
+}
+
+.summary-item .item-price {
+    color: var(--marine-blue);
+    font-weight: 700;
+}
+
+.summary-add-ons .add-on-summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.summary-add-ons .add-on-summary-item:last-child {
+    margin-bottom: 0;
+}
+
+.summary-add-ons .add-on-summary-item span:first-child {
+    color: var(--cool-gray);
+    font-size: 0.9rem;
+}
+
+.summary-add-ons .add-on-summary-item span:last-child {
+    color: var(--marine-blue);
+    font-size: 0.9rem;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.total-section .total-label {
+    color: var(--cool-gray);
+    font-size: 0.9rem;
+}
+
+.total-section .total-amount {
+    color: var(--purplish-blue);
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+/* Thank You (Step 5) */
+#step-5 {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px;
+}
+
+#step-5 .thank-you-illustration {
+    margin-bottom: 25px;
+}
+
+#step-5 h1.step-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+#step-5 p.step-description {
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Form Actions (Buttons) */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto; /* Pushes buttons to the bottom */
+    padding-top: 30px; /* Space above buttons */
+}
+
+.form-actions button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.form-actions .go-back-btn {
+    background-color: transparent;
+    color: var(--cool-gray);
+}
+
+.form-actions .go-back-btn:hover {
+    color: var(--marine-blue);
+}
+
+.form-actions .next-step-btn {
+    background-color: var(--marine-blue);
+    color: var(--white);
+    margin-left: auto; /* Pushes next button to the right */
+}
+
+.form-actions .next-step-btn:hover {
+    background-color: hsl(213, 96%, 30%);
+}
+
+.form-actions .confirm-btn {
+    background-color: var(--purplish-blue);
+    color: var(--white);
+    margin-left: auto;
+}
+
+.form-actions .confirm-btn:hover {
+    background-color: hsl(243, 100%, 75%);
+}
+
+/* Attribution */
+.attribution {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: var(--cool-gray);
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+    text-decoration: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        background-color: var(--magnolia);
+    }
+
+    .multi-step-form-container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 170px;
+        background-image: url('./assets/images/bg-sidebar-mobile.svg');
+        background-position: bottom center;
+        background-size: cover;
+        border-radius: 0;
+        padding: 30px 0;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .steps-navigation {
+        display: flex;
+        gap: 15px;
+    }
+
+    .steps-navigation .step {
+        margin-bottom: 0;
+    }
+
+    .step-info {
+        display: none; /* Hide text on mobile sidebar */
+    }
+
+    .form-content {
+        background-color: var(--white);
+        margin: -70px 15px 0 15px; /* Overlap sidebar and add margin */
+        border-radius: 10px;
+        padding: 30px 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        min-height: calc(100vh - 170px - 80px); /* Adjust height for mobile */
+        justify-content: flex-start;
+    }
+
+    .form-step {
+        padding-bottom: 80px; /* Make space for fixed action buttons */
+    }
+
+    .form-step h1.step-title {
+        font-size: 1.7rem;
+    }
+
+    .form-step p.step-description {
+        font-size: 0.95rem;
+    }
+
+    .plan-options {
+        flex-direction: column;
+    }
+
+    .plan-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .plan-card img {
+        width: 30px; /* Smaller icons for mobile */
+        height: 30px;
+        margin-bottom: 0; /* Remove bottom margin for row layout */
+    }
+
+    .plan-card .plan-details {
+        gap: 3px;
+    }
+
+    .plan-card .plan-details h3 {
+        margin-bottom: 0;
+    }
+
+    .add-on-card {
+        padding: 12px 15px;
+    }
+
+    .add-on-card input[type="checkbox"] {
+        margin-right: 15px;
+    }
+
+    .add-on-card .add-on-price {
+        font-size: 0.85rem;
+    }
+
+    .form-actions {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        padding: 15px 20px;
+        box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.03);
+        margin-top: 0;
+        padding-top: 15px;
+    }
+
+    #step-5 {
+        padding: 30px 20px;
+    }
+
+    #step-5 h1.step-title {
+        font-size: 1.7rem;
+    }
+
+    #step-5 p.step-description {
+        font-size: 0.95rem;
+    }
+
+    .attribution {
+        display: none; /* Hide attribution on small screens if it interferes */
+    }
+}
